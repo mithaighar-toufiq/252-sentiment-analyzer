@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>252 Sentiment Analyzer - AI</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="logo" aria-hidden="true">
+    <svg viewBox="0 0 64 64" width="56" height="56"><rect x="2" y="2" width="60" height="60" rx="10" fill="#123332"/><circle cx="32" cy="32" r="19" fill="none" stroke="#f2b544" stroke-width="4"/><circle cx="25" cy="27" r="3" fill="#ffffff"/><circle cx="39" cy="27" r="3" fill="#ffffff"/><path d="M22 38 Q32 47 42 38" fill="none" stroke="#2dd4bf" stroke-width="4" stroke-linecap="round"/></svg>
+  </div>
+  <div>
+    <p class="kicker">Project 252 - AI</p>
+    <h1>Sentiment Analyzer</h1>
+    <p class="sub">Paste any English text and see whether it reads positive, negative or neutral, word by word.</p>
+  </div>
+</header>
+<main>
+  <section class="notice">
+    <strong>Honest label:</strong> this is a local, rule-based lexicon demo that runs entirely in your browser. It is not a cloud LLM, not a neural network, and it sends nothing anywhere. It scores words from a built-in dictionary, so sarcasm, context and other languages can fool it.
+  </section>
+
+  <section class="card">
+    <h2>Your text</h2>
+    <div class="samples" id="samples">
+      <span class="samplesLabel">Try a sample:</span>
+    </div>
+    <label class="fieldLabel" for="inputText">Text to analyze (English, up to 5000 characters)</label>
+    <textarea id="inputText" rows="6" maxlength="5000" placeholder="Example: The food was excellent and the staff were very friendly, but the wait was slow."></textarea>
+    <div class="row">
+      <span id="charCount" class="muted">0 / 5000 characters</span>
+      <span class="spacer"></span>
+      <button type="button" id="btnClear" class="btn ghost">Clear</button>
+      <button type="button" id="btnAnalyze" class="btn primary">Analyze sentiment</button>
+    </div>
+    <p id="errorMsg" class="error" role="alert" hidden></p>
+  </section>
+
+  <section class="card" id="resultCard" hidden>
+    <h2>Result</h2>
+    <div class="resultGrid">
+      <div class="verdictBox">
+        <span id="verdictLabel" class="verdict">Neutral</span>
+        <span id="verdictScore" class="muted">Compound score 0.00</span>
+        <span id="verdictNote" class="muted"></span>
+      </div>
+      <div class="gaugeWrap">
+        <div class="gaugeTrack"><div id="gaugeNeedle"></div><div class="gaugeMid"></div></div>
+        <div class="gaugeLabels"><span>Negative -1</span><span>Neutral 0</span><span>Positive +1</span></div>
+        <h3>Word balance</h3>
+        <div class="barRow"><span class="barName">Positive words</span><div class="barTrack"><div id="barPos" class="barFill pos"></div></div><span id="countPos" class="barCount">0</span></div>
+        <div class="barRow"><span class="barName">Negative words</span><div class="barTrack"><div id="barNeg" class="barFill neg"></div></div><span id="countNeg" class="barCount">0</span></div>
+        <div class="barRow"><span class="barName">Neutral words</span><div class="barTrack"><div id="barNeu" class="barFill neu"></div></div><span id="countNeu" class="barCount">0</span></div>
+        <p id="statsLine" class="muted"></p>
+      </div>
+    </div>
+    <h3>Per-word breakdown</h3>
+    <p class="muted">Only words found in the lexicon, plus negations and intensifiers that changed a score, are listed. Every other word scored 0.</p>
+    <div class="tableWrap">
+      <table>
+        <thead><tr><th>Word</th><th>Base score</th><th>Modifiers applied</th><th>Final score</th></tr></thead>
+        <tbody id="breakdownBody"></tbody>
+      </table>
+    </div>
+    <p id="breakdownEmpty" class="muted" hidden>No lexicon words were found, so the text scores as neutral.</p>
+    <div class="row">
+      <button type="button" id="btnCopy" class="btn ghost">Copy result summary</button>
+      <span id="copyMsg" class="muted"></span>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="row">
+      <h2 class="noMargin">History</h2>
+      <span class="spacer"></span>
+      <span id="historyStats" class="muted"></span>
+      <button type="button" id="btnClearHistory" class="btn ghost">Clear history</button>
+    </div>
+    <p class="muted">Stored only in this browser (localStorage). Click an entry to load it again.</p>
+    <div id="historyChart" class="historyChart" aria-hidden="true"></div>
+    <ul id="historyList" class="historyList"></ul>
+    <p id="historyEmpty" class="muted">No analyses yet. Your last 20 results will appear here.</p>
+  </section>
+
+  <section class="card">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li>The text is split into words. Each word is looked up in a built-in lexicon of about 160 scored English words (for example excellent +4, good +2, bad -2, terrible -4).</li>
+      <li>Intensifiers scale the next scored word: very multiplies by 1.5, extremely by 2, slightly by 0.5.</li>
+      <li>Negations such as not, never or do not flip the sign of a scored word within the next three words, softened to 85 percent, so "not good" reads negative and "not bad" reads mildly positive.</li>
+      <li>Words written in ALL CAPS and exclamation marks add a small emphasis boost.</li>
+      <li>Word scores are summed, then squashed into a compound score between -1 and +1. Above +0.05 is positive, below -0.05 is negative, in between is neutral.</li>
+    </ol>
+  </section>
+</main>
+<footer>Built by MITHAIGHAR TOUFIQ</footer>
+<script src="script.js"></script>
+</body>
+</html>
